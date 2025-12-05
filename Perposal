@@ -1,0 +1,186 @@
+
+Final Year Project Proposal
+
+Project Title:
+
+Smart Pizza Shop Automation System Using QR and Mini Train Delivery
+
+Student Name:
+
+Shehroz Ahmad
+
+Roll No:
+
+F22BINFT1M01250
+
+Supervisor:
+
+Dr. Doat Muhammad Khan
+
+Department:
+
+BS Information Technology
+
+Semester/Section:
+
+7th "4M"
+
+Date of Submission:
+
+31 October 2025
+
+
+---
+
+1. Introduction
+
+In the modern era of automation, restaurants and fast-food outlets are moving towards self-service and smart systems to enhance customer experience and reduce operational costs.
+This project aims to design and develop an automated pizza shop system where customers can order, pay, and receive their food without the need for waiters.
+The system will integrate QR-based menu access, automated order processing, kitchen notifications, and robotic train-based food delivery.
+
+
+---
+
+2. Problem Statement
+
+Traditional restaurants require human waiters to take orders and deliver food, which increases labor costs and slows down the overall process.
+Sometimes, miscommunication between customers and waiters results in wrong or delayed orders.
+There is also a lack of interactive and contactless systems in local pizza shops.
+Hence, a fully automated system is needed to enhance efficiency, accuracy, and customer satisfaction.
+
+
+---
+
+3. Objectives
+
+The main objectives of the project are:
+
+To eliminate the need for waiters through a smart QR-based system.
+
+To enable customers to scan a QR code to view the menu and place orders digitally.
+
+To automatically send orders to the kitchen display or printer.
+
+To deliver prepared food through a mini train delivery system based on the table number.
+
+To integrate a secure digital payment system for billing through a second QR code.
+
+
+
+---
+
+4. Proposed System
+
+The Smart Pizza Shop Automation System will consist of the following modules:
+
+a. QR Menu and Ordering System
+
+Each table will have a QR code. When scanned, it will open a mobile-friendly web page showing the full menu with item descriptions, prices, and “Add to Cart” options.
+After selecting the desired items, the customer can confirm the order, which will be sent to the database.
+
+b. Kitchen Order Display System
+
+Once the order is placed, the details will be automatically sent to the kitchen through a display system or a thermal printer. The chef can view pending orders and mark them as “Ready.”
+
+c. Mini Train Delivery System
+
+A small, Arduino-based train system will deliver the prepared order to the respective table.
+Each table will be assigned a unique ID, and the train will follow an IR or RFID path to reach that table.
+After delivery, the train will wait for a few minutes, then return to the kitchen station.
+
+d. Payment and Billing System
+
+When finished, customers can scan the Payment QR Code to access their bill and pay via digital payment gateways such as Easypaisa, JazzCash, or card payment.
+
+
+---
+
+5. Methodology
+
+1. Frontend Development: HTML, CSS, JavaScript
+
+
+2. Backend Development: PHP or Node.js
+
+
+3. Database: MySQL or Firebase
+
+
+4. Automation Control: Arduino UNO or ESP32 with Motor Drivers and IR/RFID sensors
+
+
+5. Communication: Wi-Fi module (ESP8266) for connecting the hardware with the server
+
+
+
+
+---
+
+6. Hardware Requirements
+
+Arduino UNO / ESP32
+
+DC Motor and Motor Driver (L298N)
+
+IR or RFID sensors for track navigation
+
+Mini train setup and rail tracks
+
+Wi-Fi module for data communication
+
+Thermal printer or LCD display for kitchen
+
+Power supply unit
+
+
+
+---
+
+7. Software Requirements
+
+Arduino IDE
+
+XAMPP / Node.js server
+
+MySQL / Firebase database
+
+Web browser for user interface
+
+
+
+---
+
+8. Expected Outcome
+
+Fully automated, waiter-free pizza shop system
+
+Contactless ordering and payment solution
+
+Efficient kitchen management
+
+Interactive and innovative food delivery system
+
+Improved customer satisfaction and reduced labor costs
+
+
+
+---
+
+9. Future Enhancements
+
+Mobile application version for Android and iOS
+
+AI-based recommendation system for customers
+
+Real-time train tracking and voice notifications
+
+Integration with smart sensors for table status (occupied/free)
+
+
+
+---
+
+10. Conclusion
+
+This project introduces a revolutionary step toward restaurant automation by combining IoT, web technologies, and robotics.
+The Smart Pizza Shop Automation System will make the dining experience modern, efficient, and enjoyable for both customers and staff, while minimizing human errors and operational delays
