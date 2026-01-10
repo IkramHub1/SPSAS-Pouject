@@ -1,0 +1,348 @@
+Software Requirements Specification (SRS)
+
+Smart Pizza Shop Automation System Using QR and Mini Train Delivery
+
+
+---
+
+1. Introduction
+
+1.1 Purpose
+
+This Software Requirements Specification (SRS) document defines the functional and non-functional requirements for the Smart Pizza Shop Automation System.
+The purpose of this system is to automate the ordering, delivery, and payment processes within a pizza shop using QR technology and a mini robotic train.
+
+1.2 Scope
+
+The system allows customers to:
+
+Scan a QR code to access the menu
+
+Place orders digitally
+
+Automatically send orders to the kitchen
+
+Receive food via an automated mini-train delivery system
+
+Scan a second QR code to view and pay the bill
+
+
+The system will be used by customers, kitchen staff, and shop management.
+
+1.3 Definitions, Acronyms, and Abbreviations
+
+QR – Quick Response
+
+UI – User Interface
+
+DBMS – Database Management System
+
+ESP32/Arduino – Microcontroller for hardware automation
+
+POS – Point of Sale
+
+
+1.4 Overview
+
+This SRS covers system features, interfaces, hardware requirements, constraints, and performance requirements.
+
+
+---
+
+2. Overall Description
+
+2.1 Product Perspective
+
+The system is a combination of web technology and embedded hardware.
+It connects multiple modules:
+
+QR Menu System
+
+Database Server
+
+Kitchen Order Display
+
+Mini Train Delivery System
+
+Billing & Payment System
+
+
+All modules interact through a shared network and database.
+
+2.2 Product Functions
+
+Provide digital menu via QR scanning
+
+Let customers place orders online
+
+Display or print orders in the kitchen
+
+Control an automated train for table-wise delivery
+
+Generate customer bill
+
+Accept digital payments
+
+
+2.3 User Classes and Characteristics
+
+User Type	Description
+
+Customer	Orders food, pays bill
+Kitchen Staff	Views orders, prepares food
+Admin/Manager	Manages menu, prices, system data
+
+
+2.4 Operating Environment
+
+Browser-based interface for customers
+
+Web server with PHP/Node.js
+
+MySQL or Firebase database
+
+Arduino/ESP32 microcontroller for hardware control
+
+Wi-Fi network for communication
+
+
+2.5 Design and Implementation Constraints
+
+Requires stable Wi-Fi connectivity
+
+Accurate sensor placement on train track
+
+Limited processing power of microcontrollers
+
+QR codes must be easily scannable
+
+
+2.6 Assumptions and Dependencies
+
+Customers must have a smartphone
+
+Train track layout will be fixed
+
+Payment gateway must be accessible (JazzCash/EasyPaisa)
+
+
+
+---
+
+3. System Features
+
+3.1 QR Menu Module
+
+3.1.1 Description
+Customers scan a QR code placed on each table to view the menu.
+
+3.1.2 Functional Requirements
+
+FR1: System shall generate a unique QR code for each table.
+
+FR2: System shall display full menu with prices.
+
+FR3: System shall allow customers to add items to the cart.
+
+FR4: System shall allow customers to submit an order.
+
+
+
+---
+
+3.2 Order Processing Module
+
+3.2.1 Description
+After the customer places the order, it is sent to the kitchen.
+
+3.2.2 Functional Requirements
+
+FR5: System shall store order details in the database.
+
+FR6: System shall notify the kitchen via display or printer.
+
+FR7: System shall assign each order a unique order ID.
+
+
+
+---
+
+3.3 Mini Train Delivery System
+
+3.3.1 Description
+A robotic train will deliver the prepared food to the correct table.
+
+3.3.2 Functional Requirements
+
+FR8: System shall allow kitchen staff to mark an order as "Ready."
+
+FR9: System shall send table number to train controller.
+
+FR10: Train system shall move to the selected table via IR/RFID sensors.
+
+FR11: Train shall stop for a fixed duration (e.g., 5 minutes).
+
+FR12: Train shall return to the kitchen station automatically.
+
+
+
+---
+
+3.4 Billing and Payment Module
+
+3.4.1 Description
+Customers scan a second QR code to pay the bill.
+
+3.4.2 Functional Requirements
+
+FR13: System shall generate bill based on completed orders.
+
+FR14: System shall allow customer to pay via digital payment gateway.
+
+FR15: System shall update bill status after payment.
+
+
+
+---
+
+3.5 Admin Panel
+
+Functional Requirements
+
+FR16: Admin shall update menu items.
+
+FR17: Admin shall modify prices.
+
+FR18: Admin shall view order statistics and system logs.
+
+
+
+---
+
+4. External Interface Requirements
+
+4.1 User Interface Requirements
+
+Mobile-friendly menu interface
+
+Kitchen display dashboard
+
+Admin web panel
+
+Clear QR codes for scanning
+
+
+4.2 Hardware Interface
+
+Arduino/ESP32 connected to motors and sensors
+
+Motor driver (L298N)
+
+IR/RFID navigation sensors
+
+Thermal printer or LCD display
+
+
+4.3 Software Interface
+
+Database connection via MySQL/Firebase
+
+Payment gateway API
+
+Server polling system for train signals
+
+
+4.4 Communication Interface
+
+Wi-Fi (802.11) for device-server communication
+
+
+
+---
+
+5. Non-Functional Requirements
+
+5.1 Performance Requirements
+
+System should respond to menu requests within 2 seconds.
+
+Train should reach any table within a predefined duration.
+
+Order update latency must be minimal (<1 second).
+
+
+5.2 Security Requirements
+
+Secure storage of customer order data.
+
+Encrypted payment processing.
+
+Admin login authentication.
+
+
+5.3 Reliability
+
+Train system must run continuously for long hours.
+
+Server uptime should be above 95%.
+
+
+5.4 Maintainability
+
+Modular code architecture.
+
+Hardware components should be replaceable.
+
+
+5.5 Usability
+
+Menu must be simple and easy to navigate.
+
+Payment screen should require minimal steps.
+
+
+
+---
+
+6. System Models
+
+6.1 Use Case Diagram
+
+(If you want, I can create the actual diagram image as well.)
+
+Actors:
+
+Customer
+
+Kitchen Staff
+
+Admin
+
+
+Use Cases:
+
+Scan QR
+
+View Menu
+
+Place Order
+
+Prepare Order
+
+Deliver via Train
+
+Pay Bill
+
+Manage Menu
+
+
+
+---
+
+7. Appendix
+
+List of hardware components
+
+List of software tools
+
+Future improvements (AI-based recommendations, smart sensors, mobile app)
