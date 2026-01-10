@@ -1,0 +1,435 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Text To Word</title></head><body><p>Software Design Document (SDD)</p>
+<p>&nbsp;</p>
+<p>Smart Pizza Shop Automation System Using QR and Mini Train Delivery</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>1. Introduction</p>
+<p>&nbsp;</p>
+<p>1.1 Purpose</p>
+<p>&nbsp;</p>
+<p>This Software Design Document (SDD) describes the architectural design, detailed system components, data structures, interfaces, and control logic of the Smart Pizza Shop Automation System.</p>
+<p>The document serves as a blueprint for developers and evaluators to understand how the system will be implemented based on the approved SRS.</p>
+<p>&nbsp;</p>
+<p>1.2 Scope</p>
+<p>&nbsp;</p>
+<p>The system automates the pizza shop workflow by enabling:</p>
+<p>&nbsp;</p>
+<p>QR-based menu access</p>
+<p>&nbsp;</p>
+<p>Digital order placement</p>
+<p>&nbsp;</p>
+<p>Automatic kitchen notification</p>
+<p>&nbsp;</p>
+<p>Robotic mini-train food delivery</p>
+<p>&nbsp;</p>
+<p>QR-based billing and payment</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>This SDD explains how software and hardware components interact to achieve these functionalities.</p>
+<p>&nbsp;</p>
+<p>1.3 Definitions and Acronyms</p>
+<p>&nbsp;</p>
+<p>SDD &ndash; Software Design Document</p>
+<p>&nbsp;</p>
+<p>QR &ndash; Quick Response Code</p>
+<p>&nbsp;</p>
+<p>UI &ndash; User Interface</p>
+<p>&nbsp;</p>
+<p>API &ndash; Application Programming Interface</p>
+<p>&nbsp;</p>
+<p>MCU &ndash; Microcontroller Unit</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>2. System Overview</p>
+<p>&nbsp;</p>
+<p>The system follows a client&ndash;server architecture integrated with embedded hardware control.</p>
+<p>&nbsp;</p>
+<p>Main Components</p>
+<p>&nbsp;</p>
+<p>1. Customer Web Interface</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>2. Backend Server &amp; Database</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>3. Kitchen Display System</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>4. Mini Train Control System</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>5. Payment Module</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>6. Admin Panel</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>All components communicate via a central server using Wi-Fi.</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>3. System Architecture</p>
+<p>&nbsp;</p>
+<p>3.1 Architectural Design</p>
+<p>&nbsp;</p>
+<p>The system uses a three-layer architecture:</p>
+<p>&nbsp;</p>
+<p>1. Presentation Layer</p>
+<p>&nbsp;</p>
+<p>Customer mobile browser (QR menu)</p>
+<p>&nbsp;</p>
+<p>Kitchen display screen</p>
+<p>&nbsp;</p>
+<p>Admin web panel</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>2. Application Layer</p>
+<p>&nbsp;</p>
+<p>Order processing logic</p>
+<p>&nbsp;</p>
+<p>Train control signals</p>
+<p>&nbsp;</p>
+<p>Payment processing</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>3. Data Layer</p>
+<p>&nbsp;</p>
+<p>Central database (MySQL/Firebase)</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>3.2 System Architecture Diagram (Textual)</p>
+<p>&nbsp;</p>
+<p>Customer Mobile</p>
+<p>|</p>
+<p>| QR Scan</p>
+<p>v</p>
+<p>Web Interface ----&gt; Backend Server ----&gt; Database</p>
+<p>|</p>
+<p>|</p>
+<p>Kitchen Display</p>
+<p>|</p>
+<p>|</p>
+<p>Train Control Unit</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>4. Module Design</p>
+<p>&nbsp;</p>
+<p>4.1 QR Menu &amp; Ordering Module</p>
+<p>&nbsp;</p>
+<p>Description:</p>
+<p>Displays menu items and allows customers to place orders using their mobile phones.</p>
+<p>&nbsp;</p>
+<p>Inputs:</p>
+<p>&nbsp;</p>
+<p>QR Code</p>
+<p>&nbsp;</p>
+<p>Menu Selection</p>
+<p>&nbsp;</p>
+<p>Table ID</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>Outputs:</p>
+<p>&nbsp;</p>
+<p>Order Confirmation</p>
+<p>&nbsp;</p>
+<p>Order Data stored in DB</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>Design Details:</p>
+<p>&nbsp;</p>
+<p>Responsive web UI</p>
+<p>&nbsp;</p>
+<p>Session-based cart</p>
+<p>&nbsp;</p>
+<p>REST API for order submission</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>4.2 Order Management Module</p>
+<p>&nbsp;</p>
+<p>Description:</p>
+<p>Processes customer orders and forwards them to the kitchen.</p>
+<p>&nbsp;</p>
+<p>Responsibilities:</p>
+<p>&nbsp;</p>
+<p>Assign unique Order ID</p>
+<p>&nbsp;</p>
+<p>Store order details</p>
+<p>&nbsp;</p>
+<p>Update order status (Pending, Ready, Delivered)</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>4.3 Kitchen Display Module</p>
+<p>&nbsp;</p>
+<p>Description:</p>
+<p>Shows live incoming orders to kitchen staff.</p>
+<p>&nbsp;</p>
+<p>Design:</p>
+<p>&nbsp;</p>
+<p>Web dashboard or thermal printer</p>
+<p>&nbsp;</p>
+<p>Auto-refresh functionality</p>
+<p>&nbsp;</p>
+<p>&ldquo;Order Ready&rdquo; button</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>4.4 Mini Train Delivery Module</p>
+<p>&nbsp;</p>
+<p>Description:</p>
+<p>Controls the automated train to deliver food.</p>
+<p>&nbsp;</p>
+<p>Hardware Control:</p>
+<p>&nbsp;</p>
+<p>Arduino / ESP32</p>
+<p>&nbsp;</p>
+<p>Motor driver (L298N)</p>
+<p>&nbsp;</p>
+<p>IR or RFID sensors</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>Logic Flow:</p>
+<p>&nbsp;</p>
+<p>1. Receive Table ID</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>2. Navigate track using sensors</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>3. Stop at destination table</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>4. Wait fixed time (5 minutes)</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>5. Return to kitchen station</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>4.5 Payment &amp; Billing Module</p>
+<p>&nbsp;</p>
+<p>Description:</p>
+<p>Allows customers to pay bills via QR code.</p>
+<p>&nbsp;</p>
+<p>Design:</p>
+<p>&nbsp;</p>
+<p>Bill generation from DB</p>
+<p>&nbsp;</p>
+<p>Secure payment gateway API</p>
+<p>&nbsp;</p>
+<p>Payment confirmation screen</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>4.6 Admin Panel Module</p>
+<p>&nbsp;</p>
+<p>Description:</p>
+<p>Provides system management functionality.</p>
+<p>&nbsp;</p>
+<p>Functions:</p>
+<p>&nbsp;</p>
+<p>Add/update/delete menu items</p>
+<p>&nbsp;</p>
+<p>Modify prices</p>
+<p>&nbsp;</p>
+<p>View reports and order logs</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>5. Database Design</p>
+<p>&nbsp;</p>
+<p>5.1 Entity Relationship Overview</p>
+<p>&nbsp;</p>
+<p>Main Entities:</p>
+<p>&nbsp;</p>
+<p>Customer</p>
+<p>&nbsp;</p>
+<p>Table</p>
+<p>&nbsp;</p>
+<p>Order</p>
+<p>&nbsp;</p>
+<p>Order_Items</p>
+<p>&nbsp;</p>
+<p>Menu</p>
+<p>&nbsp;</p>
+<p>Payment</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>5.2 Table Structure (Sample)</p>
+<p>&nbsp;</p>
+<p>Menu Table</p>
+<p>&nbsp;</p>
+<p>Field Type</p>
+<p>&nbsp;</p>
+<p>menu_id INT (PK)</p>
+<p>name VARCHAR</p>
+<p>price FLOAT</p>
+<p>category VARCHAR</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>Order Table</p>
+<p>&nbsp;</p>
+<p>Field Type</p>
+<p>&nbsp;</p>
+<p>order_id INT (PK)</p>
+<p>table_id INT</p>
+<p>status VARCHAR</p>
+<p>total_amount FLOAT</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>6. Interface Design</p>
+<p>&nbsp;</p>
+<p>6.1 User Interface Design</p>
+<p>&nbsp;</p>
+<p>Simple mobile-friendly layout</p>
+<p>&nbsp;</p>
+<p>Large buttons for ease of use</p>
+<p>&nbsp;</p>
+<p>Minimal text for fast interaction</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>6.2 Hardware Interface Design</p>
+<p>&nbsp;</p>
+<p>Arduino connected to motors and sensors</p>
+<p>&nbsp;</p>
+<p>Serial/Wi-Fi communication with server</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>6.3 Software Interfaces</p>
+<p>&nbsp;</p>
+<p>REST APIs for data exchange</p>
+<p>&nbsp;</p>
+<p>Payment gateway APIs</p>
+<p>&nbsp;</p>
+<p>Database connectivity layer</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>7. Control Flow Design</p>
+<p>&nbsp;</p>
+<p>7.1 Order Placement Flow</p>
+<p>&nbsp;</p>
+<p>1. Scan QR</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>2. Select items</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>3. Place order</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>4. Order sent to kitchen</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>7.2 Delivery Flow</p>
+<p>&nbsp;</p>
+<p>1. Order marked &ldquo;Ready&rdquo;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>2. Table ID sent to train</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>3. Train navigates to table</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>4. Delivery completed</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>8. Security Design</p>
+<p>&nbsp;</p>
+<p>Admin authentication</p>
+<p>&nbsp;</p>
+<p>Encrypted payment processing</p>
+<p>&nbsp;</p>
+<p>Secure database access</p>
+<p>&nbsp;</p>
+<p>No storage of sensitive payment details</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>9. Error Handling</p>
+<p>&nbsp;</p>
+<p>Invalid QR code handling</p>
+<p>&nbsp;</p>
+<p>Network failure alerts</p>
+<p>&nbsp;</p>
+<p>Train obstacle detection</p>
+<p>&nbsp;</p>
+<p>Payment failure messages</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>10. Design Constraints</p>
+<p>&nbsp;</p>
+<p>Fixed train track layout</p>
+<p>&nbsp;</p>
+<p>Dependency on Wi-Fi connectivity</p>
+<p>&nbsp;</p>
+<p>Limited processing power of MCU</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>11. Future Design Enhancements</p>
+<p>&nbsp;</p>
+<p>Mobile app version</p>
+<p>&nbsp;</p>
+<p>AI-based food recommendation</p>
+<p>&nbsp;</p>
+<p>Voice alerts for delivery</p>
+<p>&nbsp;</p>
+<p>Smart table sensors</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>---</p>
+<p>&nbsp;</p>
+<p>12. Conclusion</p>
+<p>&nbsp;</p>
+<p>This Software Design Document defines a robust, modular, and scalable design for the Smart Pizza Shop Automation System.</p>
+<p>The design ensures efficient automation, seamless customer interaction, and reliable food delivery using integrated software and hardware components.</p></body></html>
